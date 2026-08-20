@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+    <!-- Premium Minimalist Blossom Logo -->
+    <path d="M32 10C24 22 18 28 18 40C18 48 24 54 32 54C40 54 46 48 46 40C46 28 40 22 32 10Z" fill="#C9828B" opacity="0.8"/>
+    <path d="M32 10C35.5 22 41 28 41 40C41 48 37 54 32 54C27 54 23 48 23 40C23 28 28.5 22 32 10Z" fill="#263A2E"/>
+    <circle cx="32" cy="36" r="4" fill="#D9A441"/>
+    <!-- Stem and Leaf -->
+    <path d="M32 54V62" stroke="#263A2E" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
