@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure E-Commerce Checkout & Order Tracking | Antigravity Florist</title>
+    <meta name="description" content="Complete your florist order. Select delivery addresses, schedule shipping times, add custom cards, and track shipments dynamically.">
+    <link rel="canonical" href="https://www.antigravityflowers.com/checkout">
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <style>
+        /* Wizard layout styling */
+        .checkout-step-panel { display: none; }
+        .checkout-step-panel.active { display: block; }
+        .wizard-step-node {
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding: 10px 15px;
+            border-bottom: 2px solid var(--border-color);
+            flex: 1;
+            text-align: center;
+        }
+        .wizard-step-node.active {
+            color: var(--primary);
+            border-bottom-color: var(--accent);
+            font-weight: 600;
+        }
+        
+        /* Courier Tracking progress bar styling */
+        .timeline-progress-bar {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-bottom: 50px;
+        }
+        .timeline-progress-bar::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--border-color);
+            z-index: 1;
+        }
+        .timeline-progress-bar-fill {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background-color: var(--success);
+            z-index: 2;
+            transition: width 0.5s ease;
+        }
+        .timeline-node {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            flex: 1;
+        }
+        .timeline-node-dot {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: #FFFFFF;
+            border: 3px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+        }
+        .timeline-node.completed .timeline-node-dot {
+            border-color: var(--success);
+            background-color: var(--success);
+            color: #FFFFFF;
+        }
+        .timeline-node.active .timeline-node-dot {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 10px rgba(201, 130, 139, 0.4);
+        }
+        .timeline-node-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .timeline-node.active .timeline-node-label, .timeline-node.completed .timeline-node-label {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                Antigravity<span>Flowers</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse d-none d-lg-flex justify-content-center" id="desktopNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link text-primary" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Navbar Action Icons -->
+            <div class="d-flex align-items-center gap-2">
+                
+                <!-- Desktop icons: hidden on mobile/tab (d-none d-lg-flex) -->
+                <div class="d-none d-lg-flex align-items-center gap-2">
+                    <a href="wishlist.html" class="nav-icon-btn" aria-label="View Wishlist">
+                        <i class="bi bi-heart"></i>
+                        <span class="nav-icon-badge wishlist-count-badge" style="display:none;">0</span>
+                    </a>
+                    <button class="nav-icon-btn cart-toggle-btn" aria-label="View Shopping Cart">
+                        <i class="bi bi-bag"></i>
+                        <span class="nav-icon-badge cart-count-badge" style="display:none;">0</span>
+                    </button>
+                    <a href="login.html" class="nav-icon-btn nav-account-icon-btn" aria-label="Customer Account">
+                        <i class="bi bi-person"></i>
+                    </a>
+                </div>
+
+                <!-- Hamburger menu toggle: visible on mobile/tab (d-lg-none) -->
+                <button class="nav-icon-btn d-lg-none" id="mobile-hamburger-toggle" aria-label="Open Navigation Menu">
+                    <i class="bi bi-list fs-3"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="offcanvas-right-custom" id="mobile-nav-menu">
+        <div class="p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <span class="navbar-brand">Menu</span>
+                <button class="btn btn-close" id="mobile-nav-close" aria-label="Close Navigation"></button>
+            </div>
+            
+            <!-- Mobile Menu Links: Same as Desktop Navbar -->
+            <ul class="list-unstyled mb-4">
+                <li class="py-2 border-bottom"><a href="index.html" class="text-primary d-block fw-semibold">Home</a></li>
+                <li class="py-2 border-bottom"><a href="shop.html" class="text-primary d-block fw-semibold">Shop</a></li>
+                <li class="py-2 border-bottom"><a href="about.html" class="text-primary d-block fw-semibold">About</a></li>
+                <li class="py-2 border-bottom"><a href="blog.html" class="text-primary d-block fw-semibold">Blog</a></li>
+                <li class="py-2 border-bottom"><a href="contact.html" class="text-primary d-block fw-semibold">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Action Icons: Wishlist, Cart, Account inside menu drawer -->
+            <div class="mt-auto border-top pt-4">
+                <div class="d-flex justify-content-around align-items-center">
+                    <a href="wishlist.html" class="nav-icon-btn text-center text-primary text-decoration-none" aria-label="View Wishlist">
+                        <i class="bi bi-heart fs-3"></i>
+                        <span class="d-block small text-secondary mt-1">Wishlist <span class="wishlist-count-badge">0</span></span>
+                    </a>
+                    <button class="nav-icon-btn cart-toggle-btn text-center text-primary border-0 bg-transparent" aria-label="View Shopping Cart">
+                        <i class="bi bi-bag fs-3"></i>
+                        <span class="d-block small text-secondary mt-1">Cart <span class="cart-count-badge">0</span></span>
+                    </button>
+                    <a href="login.html" class="nav-icon-btn text-center text-primary text-decoration-none" aria-label="Customer Account">
+                        <i class="bi bi-person fs-3"></i>
+                        <span class="d-block small text-secondary mt-1">Account</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-header">
+            <h5 class="mb-0 font-serif">Your Flowers Bag</h5>
+            <button class="btn-close cart-drawer-close" aria-label="Close Shopping Cart"></button>
+        </div>
+        <div class="cart-drawer-body" id="cart-drawer-items"></div>
+        <div class="cart-drawer-footer" id="cart-drawer-totals"></div>
+    </div>
+
+    <!-- Page Header Banner -->
+    <section class="py-5 bg-light mt-5" style="background-image: url('https://images.unsplash.com/photo-1562240020-ce31ccb0fa7d?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; min-height: 220px; display: flex; align-items: center; position: relative;">
+        <div class="position-absolute top-0 left-0 w-100 h-100" style="background-color: rgba(38, 58, 46, 0.4); z-index: 1;"></div>
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="text-white py-3 text-center">
+                <h1 class="text-white font-serif mb-0" id="checkout-title-label">Flower Checkout & Order Management</h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Wizard Content Panel -->
+    <main class="py-5">
+        <div class="container">
+            
+            <!-- Tracking panel check input (always on top of page for tracking) -->
+            <div class="card border-0 shadow-sm p-4 mb-5 bg-light" id="track">
+                <h3 class="font-serif fs-4 mb-3 text-primary"><i class="bi bi-search me-2 text-accent"></i>Track Your Order</h3>
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-9">
+                        <label class="form-label text-secondary small">Order Reference ID</label>
+                        <input type="text" id="tracking-input-field" class="form-control" placeholder="e.g. FLW-123456">
+                    </div>
+                    <div class="col-md-3">
+                        <button onclick="lookupOrderTracking()" class="btn btn-premium w-100 py-2">Track Delivery</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checkout Wizard Panels Wrapper -->
+            <div class="row" id="checkout-form-wizard-wrapper">
+                <div class="col-lg-8">
+                    <!-- Progress Node Header -->
+                    <div class="d-flex mb-4 bg-white shadow-sm rounded overflow-hidden">
+                        <div class="wizard-step-node active" id="node-step-1">1. User Info</div>
+                        <div class="wizard-step-node" id="node-step-2">2. Delivery</div>
+                        <div class="wizard-step-node" id="node-step-3">3. Notes</div>
+                        <div class="wizard-step-node" id="node-step-4">4. Payment</div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm p-4">
+                        <!-- Step 1 -->
+                        <div class="checkout-step-panel active" id="panel-step-1">
+                            <h3 class="font-serif mb-4 text-primary">Customer Account Info</h3>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-secondary small">First Name</label>
+                                    <input type="text" id="cust-first-name" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-secondary small">Last Name</label>
+                                    <input type="text" id="cust-last-name" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-secondary small">Email Address</label>
+                                <input type="email" id="cust-email" class="form-control" placeholder="frequently checked email" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-secondary small">Phone Number (for Courier SMS alerts)</label>
+                                <input type="tel" id="cust-phone" class="form-control" required>
+                            </div>
+                            <button onclick="wizardNextStep(1)" class="btn btn-premium w-100 py-3">Continue to Delivery Address</button>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="checkout-step-panel" id="panel-step-2">
+                            <h3 class="font-serif mb-4 text-primary">Recipient Delivery Address</h3>
+                            <div class="mb-3">
+                                <label class="form-label text-secondary small">Recipient Full Name</label>
+                                <input type="text" id="recip-name" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-secondary small">Street Address / House Number</label>
+                                <input type="text" id="recip-address" class="form-control" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-secondary small">Zip Code / Pincode</label>
+                                    <input type="text" id="recip-zip" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-secondary small">City / State</label>
+                                    <input type="text" id="recip-city" class="form-control" value="New Delhi" required>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-6">
+                                    <button onclick="wizardPrevStep(2)" class="btn btn-outline-secondary w-100 py-2">Go Back</button>
+                                </div>
+                                <div class="col-6">
+                                    <button onclick="wizardNextStep(2)" class="btn btn-premium w-100 py-2">Continue to Gift Notes</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="checkout-step-panel" id="panel-step-3">
+                            <h3 class="font-serif mb-4 text-primary">Greeting Card Message & Wrapping Notes</h3>
+                            <div class="mb-3">
+                                <label class="form-label text-secondary small">Select Card Design Style</label>
+                                <select class="form-select">
+                                    <option value="Minimalist">Classic Linen Ivory Card</option>
+                                    <option value="Romantic">Floral Border Pink Card</option>
+                                    <option value="Sympathy">Elegant Gold Border Card</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-secondary small">Handwritten Greeting Message</label>
+                                <textarea id="recip-card-message" class="form-control" rows="4" placeholder="Write your words to the recipient..."></textarea>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-secondary small">Special instructions for the delivery rider</label>
+                                <input type="text" class="form-control" placeholder="e.g. Ring bell, leave with security, call before arrival">
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <button onclick="wizardPrevStep(3)" class="btn btn-outline-secondary w-100 py-2">Go Back</button>
+                                </div>
+                                <div class="col-6">
+                                    <button onclick="wizardNextStep(3)" class="btn btn-premium w-100 py-2">Continue to Payment Options</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="checkout-step-panel" id="panel-step-4">
+                            <h3 class="font-serif mb-4 text-primary">Payment Guarantee Selection</h3>
+                            <div class="form-check mb-3 border p-3 rounded">
+                                <input class="form-check-input ms-0 me-3" type="radio" name="paymentRadio" id="payRadio1" value="COD" checked>
+                                <label class="form-check-label fw-semibold" for="payRadio1">
+                                    Cash on Delivery (COD)
+                                    <span class="d-block text-secondary small fw-normal mt-1">Pay with cash or UPI QR code directly to the courier rider upon package handoff.</span>
+                                </label>
+                            </div>
+                            <div class="form-check mb-4 border p-3 rounded opacity-75">
+                                <input class="form-check-input ms-0 me-3" type="radio" name="paymentRadio" id="payRadio2" value="Card" disabled>
+                                <label class="form-check-label fw-semibold text-muted" for="payRadio2">
+                                    Credit / Debit Card (Offline Demo)
+                                    <span class="d-block text-secondary small fw-normal mt-1">Online transactions are disabled in this styling demonstration template.</span>
+                                </label>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-6">
+                                    <button onclick="wizardPrevStep(4)" class="btn btn-outline-secondary w-100 py-2">Go Back</button>
+                                </div>
+                                <div class="col-6">
+                                    <button onclick="submitOrderForm()" class="btn btn-premium w-100 py-2">Place Order <i class="bi bi-shield-check ms-1"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sticky Order Summary Sidebar -->
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm p-4 sticky-top" style="top:100px;">
+                        <h4 class="font-serif border-bottom pb-2 mb-3">Order Bag</h4>
+                        <div id="checkout-summary-items-list" class="mb-4"></div>
+                        <div class="d-flex justify-content-between mb-2 small text-secondary">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 small text-secondary">
+                            <span>Delivery & Insulated box</span>
+                            <span id="checkout-shipping">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3 small text-success" id="checkout-discount-row" style="display:none !important;">
+                            <span>Voucher applied</span>
+                            <span id="checkout-discount">-₹0</span>
+                        </div>
+                        <hr class="border-color">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-bold">Net Total</span>
+                            <span class="fw-bold text-primary fs-5" id="checkout-total">₹0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confirmation Section (Hidden on start, opens after placing order) -->
+            <div id="checkout-confirmation-panel" class="text-center py-5" style="display:none;">
+                <div class="mb-4 text-success"><i class="bi bi-check-circle-fill" style="font-size: 5rem;"></i></div>
+                <h2 class="font-serif text-primary">Your Flowers Order is Placed!</h2>
+                <p class="text-secondary mb-2">Thank you for shopping with us. Your unique order reference code is:</p>
+                <div class="fs-4 fw-bold text-primary font-monospace bg-light py-2 px-4 rounded border d-inline-block mb-4" id="order-reference-code">FLW-987654</div>
+                <p class="text-secondary mb-4 mx-auto" style="max-width:500px;">We have registered your parameters in `localStorage`. You can use this ID above at any time to monitor the shipping tracking status stages.</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <button onclick="showDemoTrackingPage()" class="btn btn-premium px-4">Track shipment status</button>
+                    <a href="shop.html" class="btn btn-outline-secondary px-4">Browse more flowers</a>
+                </div>
+            </div>
+
+            <!-- Shipment Tracker Layout (Opened by search tracking or tracking button click) -->
+            <div id="shipment-tracker-panel" style="display:none;">
+                <div class="card border-0 shadow-sm p-4 mb-4">
+                    <h3 class="font-serif text-primary mb-4">Courier Handoff Progress</h3>
+                    
+                    <!-- Progress Timeline nodes -->
+                    <div class="timeline-progress-bar">
+                        <div class="timeline-progress-bar-fill" id="tracker-bar-fill"></div>
+                        
+                        <div class="timeline-node completed" id="tnode-1">
+                            <div class="timeline-node-dot"><i class="bi bi-receipt"></i></div>
+                            <div class="timeline-node-label">Registered</div>
+                        </div>
+                        <div class="timeline-node" id="tnode-2">
+                            <div class="timeline-node-dot"><i class="bi bi-box-seam"></i></div>
+                            <div class="timeline-node-label">Conditioning</div>
+                        </div>
+                        <div class="timeline-node" id="tnode-3">
+                            <div class="timeline-node-dot"><i class="bi bi-truck"></i></div>
+                            <div class="timeline-node-label">Out for Delivery</div>
+                        </div>
+                        <div class="timeline-node" id="tnode-4">
+                            <div class="timeline-node-dot"><i class="bi bi-house-check"></i></div>
+                            <div class="timeline-node-label">Delivered</div>
+                        </div>
+                    </div>
+
+                    <!-- Tracker details sheet -->
+                    <div class="row pt-4 border-top">
+                        <div class="col-md-6 mb-3">
+                            <h5 class="font-serif">Delivery Schedule Details</h5>
+                            <p class="text-secondary small mb-1">Recipient Name: <span class="fw-semibold text-dark" id="track-recipient-name">-</span></p>
+                            <p class="text-secondary small mb-1">Destination Address: <span class="fw-semibold text-dark" id="track-destination-addr">-</span></p>
+                            <p class="text-secondary small mb-1">Planned Courier Date: <span class="fw-semibold text-dark" id="track-delivery-date">-</span></p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5 class="font-serif">Arrangement Summary</h5>
+                            <div class="p-3 bg-light rounded text-secondary small" id="track-items-summary-list">No items parsed.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation controls for demo purposes -->
+                <div class="card border-0 shadow-sm p-4 bg-warning-subtle text-dark mb-4">
+                    <h5 class="font-serif"><i class="bi bi-sliders me-2"></i>Courier Delivery Simulation Console</h5>
+                    <p class="small text-secondary">Click the buttons below to change the shipping status of this order in real-time, simulating courier alerts.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button onclick="setOrderStatusDemo(1)" class="btn btn-outline-dark btn-sm">Set: Registered</button>
+                        <button onclick="setOrderStatusDemo(2)" class="btn btn-outline-dark btn-sm">Set: Conditioning</button>
+                        <button onclick="setOrderStatusDemo(3)" class="btn btn-outline-dark btn-sm">Set: Out for Delivery</button>
+                        <button onclick="setOrderStatusDemo(4)" class="btn btn-outline-dark btn-sm">Set: Delivered</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <!-- Column 1: Brand & Contact -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="navbar-brand">Antigravity<span>Flowers</span></h5>
+                    <p class="text-secondary small mt-3">An online destination for curated botanical luxury, crafted hand-tied bouquets, and sustainable plants for premium gifting.</p>
+                    <p class="text-secondary small mb-1"><i class="bi bi-geo-alt me-2 text-accent"></i> Connaught Place, New Delhi</p>
+                    <p class="text-secondary small mb-1"><i class="bi bi-telephone me-2 text-accent"></i> +91 11 4056 9800</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Shop & Services -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>Shop & Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="shop.html">All Flowers & Bouquets</a></li>
+                        <li><a href="shop.html?category=Plants">Indoor Plants</a></li>
+                        <li><a href="shop.html?category=Flower+Boxes">Flower Boxes</a></li>
+                        <li><a href="about.html#subscriptions">Flower Subscriptions</a></li>
+                        <li><a href="about.html#consultation">Weddings & Events Consultation</a></li>
+                        <li><a href="about.html#consultation">Corporate Gifting Quotes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Occasions & Care -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>Occasions & Care</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="shop.html?occasion=Birthday">Birthday Blooms</a></li>
+                        <li><a href="shop.html?occasion=Anniversary">Anniversary Arrangements</a></li>
+                        <li><a href="shop.html?occasion=Romance">Romance & Roses</a></li>
+                        <li><a href="about.html#faq">FAQ & Help Desk</a></li>
+                        <li><a href="about.html#delivery">Delivery Information</a></li>
+                        <li><a href="checkout.html#track">Order Tracking</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="col-lg-3 col-md-6">
+                    <h5>Subscribe to Botanical Letters</h5>
+                    <p class="text-secondary small mb-3">Sign up to receive garden styling tips, special flower discounts, and collection launches.</p>
+                    <form id="newsletter-subscribe-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your Email Address" required style="border-radius:0;">
+                            <button type="submit" class="btn btn-premium px-3">Join</button>
+                        </div>
+                    </form>
+                    <p class="text-secondary small mt-3" style="font-size: 0.75rem;"><i class="bi bi-shield-lock-fill text-accent me-1"></i> We respect your privacy.</p>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
+                <div class="small mb-3 mb-md-0">
+                    &copy; 2026 Antigravity Flowers Boutique. All rights reserved.
+                </div>
+                <div class="d-flex gap-3 small">
+                    <a href="about.html" class="text-secondary">Privacy Policy</a>
+                    <a href="about.html" class="text-secondary">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS Scripts -->
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/wishlist.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/checkout.js"></script>
+    <script src="assets/js/search.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/js/animations.js"></script>
+</body>
+</html>

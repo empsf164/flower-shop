@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Guide | Antigravity Florist</title>
+    <meta name="description" content="Read our in-depth floristry guide, detailing master care instructions and design rules.">
+    <link rel="canonical" href="https://www.antigravityflowers.com/blog-details">
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                Antigravity<span>Flowers</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse d-none d-lg-flex justify-content-center" id="desktopNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Navbar Action Icons -->
+            <div class="d-flex align-items-center gap-2">
+                
+                <!-- Desktop icons: hidden on mobile/tab (d-none d-lg-flex) -->
+                <div class="d-none d-lg-flex align-items-center gap-2">
+                    <a href="wishlist.html" class="nav-icon-btn" aria-label="View Wishlist">
+                        <i class="bi bi-heart"></i>
+                        <span class="nav-icon-badge wishlist-count-badge" style="display:none;">0</span>
+                    </a>
+                    <button class="nav-icon-btn cart-toggle-btn" aria-label="View Shopping Cart">
+                        <i class="bi bi-bag"></i>
+                        <span class="nav-icon-badge cart-count-badge" style="display:none;">0</span>
+                    </button>
+                    <a href="login.html" class="nav-icon-btn nav-account-icon-btn" aria-label="Customer Account">
+                        <i class="bi bi-person"></i>
+                    </a>
+                </div>
+
+                <!-- Hamburger menu toggle: visible on mobile/tab (d-lg-none) -->
+                <button class="nav-icon-btn d-lg-none" id="mobile-hamburger-toggle" aria-label="Open Navigation Menu">
+                    <i class="bi bi-list fs-3"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="offcanvas-right-custom" id="mobile-nav-menu">
+        <div class="p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <span class="navbar-brand">Menu</span>
+                <button class="btn btn-close" id="mobile-nav-close" aria-label="Close Navigation"></button>
+            </div>
+            
+            <!-- Mobile Menu Links: Same as Desktop Navbar -->
+            <ul class="list-unstyled mb-4">
+                <li class="py-2 border-bottom"><a href="index.html" class="text-primary d-block fw-semibold">Home</a></li>
+                <li class="py-2 border-bottom"><a href="shop.html" class="text-primary d-block fw-semibold">Shop</a></li>
+                <li class="py-2 border-bottom"><a href="about.html" class="text-primary d-block fw-semibold">About</a></li>
+                <li class="py-2 border-bottom"><a href="blog.html" class="text-primary d-block fw-semibold">Blog</a></li>
+                <li class="py-2 border-bottom"><a href="contact.html" class="text-primary d-block fw-semibold">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Action Icons: Wishlist, Cart, Account inside menu drawer -->
+            <div class="mt-auto border-top pt-4">
+                <div class="d-flex justify-content-around align-items-center">
+                    <a href="wishlist.html" class="nav-icon-btn text-center text-primary text-decoration-none" aria-label="View Wishlist">
+                        <i class="bi bi-heart fs-3"></i>
+                        <span class="d-block small text-secondary mt-1">Wishlist <span class="wishlist-count-badge">0</span></span>
+                    </a>
+                    <button class="nav-icon-btn cart-toggle-btn text-center text-primary border-0 bg-transparent" aria-label="View Shopping Cart">
+                        <i class="bi bi-bag fs-3"></i>
+                        <span class="d-block small text-secondary mt-1">Cart <span class="cart-count-badge">0</span></span>
+                    </button>
+                    <a href="login.html" class="nav-icon-btn text-center text-primary text-decoration-none" aria-label="Customer Account">
+                        <i class="bi bi-person fs-3"></i>
+                        <span class="d-block small text-secondary mt-1">Account</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-header">
+            <h5 class="mb-0 font-serif">Your Flowers Bag</h5>
+            <button class="btn-close cart-drawer-close" aria-label="Close Shopping Cart"></button>
+        </div>
+        <div class="cart-drawer-body" id="cart-drawer-items"></div>
+        <div class="cart-drawer-footer" id="cart-drawer-totals"></div>
+    </div>
+
+    <!-- Main Content Reader Container -->
+    <main class="py-5 mt-5">
+        <div class="container py-3">
+            <div class="row justify-content-center">
+                <div class="col-lg-8" id="blog-article-render-target">
+                    <!-- Dynamic rendering from script -->
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading post...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <!-- Column 1: Brand & Contact -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="navbar-brand">Antigravity<span>Flowers</span></h5>
+                    <p class="text-secondary small mt-3">An online destination for curated botanical luxury, crafted hand-tied bouquets, and sustainable plants for premium gifting.</p>
+                    <p class="text-secondary small mb-1"><i class="bi bi-geo-alt me-2 text-accent"></i> Connaught Place, New Delhi</p>
+                    <p class="text-secondary small mb-1"><i class="bi bi-telephone me-2 text-accent"></i> +91 11 4056 9800</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Shop & Services -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>Shop & Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="shop.html">All Flowers & Bouquets</a></li>
+                        <li><a href="shop.html?category=Plants">Indoor Plants</a></li>
+                        <li><a href="shop.html?category=Flower+Boxes">Flower Boxes</a></li>
+                        <li><a href="about.html#subscriptions">Flower Subscriptions</a></li>
+                        <li><a href="about.html#consultation">Weddings & Events Consultation</a></li>
+                        <li><a href="about.html#consultation">Corporate Gifting Quotes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Occasions & Care -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>Occasions & Care</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="shop.html?occasion=Birthday">Birthday Blooms</a></li>
+                        <li><a href="shop.html?occasion=Anniversary">Anniversary Arrangements</a></li>
+                        <li><a href="shop.html?occasion=Romance">Romance & Roses</a></li>
+                        <li><a href="about.html#faq">FAQ & Help Desk</a></li>
+                        <li><a href="about.html#delivery">Delivery Information</a></li>
+                        <li><a href="checkout.html#track">Order Tracking</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="col-lg-3 col-md-6">
+                    <h5>Subscribe to Botanical Letters</h5>
+                    <p class="text-secondary small mb-3">Sign up to receive garden styling tips, special flower discounts, and collection launches.</p>
+                    <form id="newsletter-subscribe-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your Email Address" required style="border-radius:0;">
+                            <button type="submit" class="btn btn-premium px-3">Join</button>
+                        </div>
+                    </form>
+                    <p class="text-secondary small mt-3" style="font-size: 0.75rem;"><i class="bi bi-shield-lock-fill text-accent me-1"></i> We respect your privacy.</p>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
+                <div class="small mb-3 mb-md-0">
+                    &copy; 2026 Antigravity Flowers Boutique. All rights reserved.
+                </div>
+                <div class="d-flex gap-3 small">
+                    <a href="about.html" class="text-secondary">Privacy Policy</a>
+                    <a href="about.html" class="text-secondary">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS Scripts -->
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/wishlist.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/search.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/js/animations.js"></script>
+
+    <!-- Dynamic blog script -->
+    <script>
+        const blogPosts = {
+            1: {
+                title: "The Art of Vase Selection: Matching Ceramics & Glass with Stems",
+                category: "Design Sheets",
+                date: "August 18, 2026",
+                image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=80",
+                content: `
+                    <p class="lead text-secondary">Choosing the right vase is not just about looks; it's about structural stability and hydrational support. The correct container ensures that each stem has access to light and water while creating a balanced silhouette.</p>
+                    <h4 class="font-serif mt-4 text-primary">1. Cylinder Vases (Clear Glass)</h4>
+                    <p class="text-secondary">Perfect for long-stemmed structural flowers like Gladiolas, Calla Lilies, and Sunflowers. The tall straight walls hold stems tightly together, creating height without spreading. Best for entry halls or dining centers.</p>
+                    <h4 class="font-serif mt-4 text-primary">2. Stoneware/Ceramic Urns</h4>
+                    <p class="text-secondary">Heavy ceramic bases are recommended for large-headed mixed arrangements featuring Hydrangeas and garden Peonies. The wide base prevents tipping as the arrangement spreads horizontally.</p>
+                    <blockquote class="bg-light border-start border-4 border-color p-4 my-4 font-serif">
+                        "A good rule of thumb is that the height of your vase should be approximately half to two-thirds the height of the floral stems."
+                    </blockquote>
+                    <h4 class="font-serif mt-4 text-primary">3. Bud Vases</h4>
+                    <p class="text-secondary">Perfect for single stems, bedside tables, or powder rooms. A single ranunculus or a spray of baby's breath is enough to bring an empty corner to life.</p>
+                `
+            },
+            2: {
+                title: "How to Make Your Roses Last Twice as Long: A Florist's Care Guide",
+                category: "Conditioning Guides",
+                date: "August 15, 2026",
+                image: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=1200&q=80",
+                content: `
+                    <p class="lead text-secondary">Many customers believe roses fade within three to four days. However, with simple conditioning techniques, you can keep your roses looking healthy and open for up to ten days.</p>
+                    <h4 class="font-serif mt-4 text-primary">1. The 45-Degree Angle Cut</h4>
+                    <p class="text-secondary">Always cut your stems at a 45-degree angle under lukewarm water. This prevents air bubbles from locking the capillaries and increases the surface area for hydration.</p>
+                    <h4 class="font-serif mt-4 text-primary">2. Strip Submerged Leaves</h4>
+                    <p class="text-secondary">Any leaves submerged in vase water will decay, fostering bacterial growth that clogs stem capillaries. Strip all lower leaves before placing stems in water.</p>
+                    <h4 class="font-serif mt-4 text-primary">3. Water Temperature and Food</h4>
+                    <p class="text-secondary">Use cool or lukewarm water. Dissolve the floral preservative packet provided with your bouquet. Avoid placing arrangements in direct sunlight or next to ripening fruit (which releases ethylene gas that accelerates decay).</p>
+                `
+            },
+            3: {
+                title: "Sustainable Gardening: The Shift to Zero-Plastic Wrap",
+                category: "Eco-Sourcing",
+                date: "August 12, 2026",
+                image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1200&q=80",
+                content: `
+                    <p class="lead text-secondary">The floral industry has historically relied on cellophane wraps and synthetic foam bricks. We are changing that by switching to fully compostable wrap solutions.</p>
+                    <h4 class="font-serif mt-4 text-primary">1. Kraft Paper and Linen</h4>
+                    <p class="text-secondary">Our bouquets arrive hand-wrapped in recycled, unbleached Kraft paper sheets or organic linen fabric. This keeps the flowers breathing and fully protected while eliminating plastic waste.</p>
+                    <h4 class="font-serif mt-4 text-primary">2. The End of Floral Foam</h4>
+                    <p class="text-secondary">Traditional green floral foam is made of microplastics and toxic binders. We secure arrangements using water vials, chicken wire grids, and reusable moss bases.</p>
+                    <h4 class="font-serif mt-4 text-primary">3. How to Recycle Packaging</h4>
+                    <p class="text-secondary">Simply compost the Kraft paper and jute string. Vases are meant to be reused or returned to our boutique for credit on your next bouquet order.</p>
+                `
+            },
+            4: {
+                title: "Selecting the Perfect Bridal Bouquet: A Season-by-Season Guide",
+                category: "Wedding Styling",
+                date: "August 10, 2026",
+                image: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1200&q=80",
+                content: `
+                    <p class="lead text-secondary">A bridal bouquet is more than an accessory; it is the focal point of the wedding aesthetic. Aligning your flower choices with the season ensures peak bloom freshness, cost-effectiveness, and natural harmony.</p>
+                    <h4 class="font-serif mt-4 text-primary">1. Spring: The Era of Peonies and Tulips</h4>
+                    <p class="text-secondary">Spring weddings are graced by soft pastels and lush bulbs. Peonies, ranunculus, and sweet peas offer romantic textures and sweet garden fragrances.</p>
+                    <h4 class="font-serif mt-4 text-primary">2. Summer: Sunflowers and Wildflowers</h4>
+                    <p class="text-secondary">Bright sunlit days demand bold colors. Dahlias, sunflowers, and garden roses offer resistance to summer heat while reflecting vibrant outdoor environments.</p>
+                    <h4 class="font-serif mt-4 text-primary">3. Autumn: Proteas and Rich Foliage</h4>
+                    <p class="text-secondary">Rich burgundy dahlias, dried eucalyptus, amber roses, and exotic king proteas add dramatic warmth that mirrors the fall transitions.</p>
+                    <h4 class="font-serif mt-4 text-primary">4. Winter: Anemones and Fir Details</h4>
+                    <p class="text-secondary">Winter arrangements look stunning with stark white anemones (featuring deep blue centers), silver brunia berries, and frosted cedar branches.</p>
+                `
+            },
+            5: {
+                title: "Indoor Plants for Beginners: Top 5 Hard-to-Kill Greenery",
+                category: "Plant Care",
+                date: "August 05, 2026",
+                image: "https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1200&q=80",
+                content: `
+                    <p class="lead text-secondary">Bringing nature indoors has proven benefits for mental clarity and indoor air quality. If you do not possess a green thumb, starting with resilient species is key.</p>
+                    <h4 class="font-serif mt-4 text-primary">1. The Snake Plant (Sansevieria)</h4>
+                    <p class="text-secondary">Virtually indestructible. It thrives in low light and only requires watering once every two to three weeks when the soil is completely dry.</p>
+                    <h4 class="font-serif mt-4 text-primary">2. Golden Pothos (Devil's Ivy)</h4>
+                    <p class="text-secondary">A trailing vine that grows rapidly. Highly forgiving of occasional dry spells and can be propagated easily in water jars.</p>
+                    <h4 class="font-serif mt-4 text-primary">3. Monstera Deliciosa (Split-Leaf Philodendron)</h4>
+                    <p class="text-secondary">Provides an immediate dramatic tropical statement. Prefers indirect bright window sunlight and watering once a week.</p>
+                `
+            },
+            6: {
+                title: "The Language of Flowers: Historical Meanings Behind Common Blooms",
+                category: "Floral History",
+                date: "August 02, 2026",
+                image: "https://images.unsplash.com/photo-1508784411316-02b8cd4d3a3a?auto=format&fit=crop&w=1200&q=80",
+                content: `
+                    <p class="lead text-secondary">During the Victorian era, expressing direct emotions was socially restricted. Floriography—the language of flowers—became a coded dialogue to send secret messages.</p>
+                    <h4 class="font-serif mt-4 text-primary">1. Roses: More than Just Love</h4>
+                    <p class="text-secondary">While red roses denote passion, yellow roses originally represented jealousy (now friendship), and white roses signified innocence and purity.</p>
+                    <h4 class="font-serif mt-4 text-primary">2. Tulips: Declarations of Care</h4>
+                    <p class="text-secondary">Red tulips were regarded as a direct declaration of perfect love, whereas variegated petals meant the sender admired the recipient's beautiful eyes.</p>
+                    <h4 class="font-serif mt-4 text-primary">3. Lilies: Quiet Sympathy</h4>
+                    <p class="text-secondary">White lilies suggest that the soul of the departed has restored peace. Orchids, conversely, communicate refined luxury and rare beauty.</p>
+                `
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = parseInt(params.get("id")) || 1;
+            const post = blogPosts[id];
+            const target = document.getElementById("blog-article-render-target");
+
+            if (post && target) {
+                document.title = `${post.title} | Antigravity Flowers Blog`;
+                target.innerHTML = `
+                    <nav aria-label="breadcrumb" class="mb-4">
+                        <ol class="breadcrumb" style="font-size:0.8rem; text-transform:uppercase;">
+                            <li class="breadcrumb-item"><a href="index.html" class="text-secondary text-decoration-none">Home</a></li>
+                            <li class="breadcrumb-item"><a href="blog.html" class="text-secondary text-decoration-none">Blog</a></li>
+                            <li class="breadcrumb-item active text-primary" aria-current="page">${post.category}</li>
+                        </ol>
+                    </nav>
+                    
+                    <span class="badge bg-light text-primary border px-3 py-2 text-uppercase font-monospace" style="font-size:0.75rem;">${post.category}</span>
+                    <h1 class="font-serif display-4 mt-3 mb-4 text-primary">${post.title}</h1>
+                    <div class="text-muted small mb-4"><i class="bi bi-calendar3 me-2"></i>Published on ${post.date} &bull; Written by Master Florist</div>
+                    
+                    <div class="ratio ratio-21x9 overflow-hidden rounded mb-5 shadow-sm">
+                        <img src="${post.image}" alt="${post.title}" class="img-fluid object-fit-cover">
+                    </div>
+
+                    <div class="blog-post-content text-secondary fs-5" style="line-height:1.8;">
+                        ${post.content}
+                    </div>
+
+                    <div class="border-top pt-4 mt-5">
+                        <a href="blog.html" class="btn btn-premium-outline"><i class="bi bi-arrow-left me-2"></i>Back to Guides</a>
+                    </div>
+                `;
+            } else if (target) {
+                target.innerHTML = `
+                    <div class="text-center py-5">
+                        <h2 class="font-serif text-danger">Article Not Found</h2>
+                        <p class="text-secondary">The requested floral guide does not exist or has been archived.</p>
+                        <a href="blog.html" class="btn btn-premium mt-3">Back to Blog</a>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

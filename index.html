@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Flowers | Premium Online Florist & Bouquet Boutique</title>
+    <meta name="description" content="Discover premium artisanal floral arrangements, hand-tied bouquets, and sustainable plants for birthdays, anniversaries, and weddings with local florist delivery.">
+    <link rel="canonical" href="https://www.antigravityflowers.com/">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Antigravity Flowers | Premium Online Florist">
+    <meta property="og:description" content="Artisanal hand-tied bouquets and thoughtful floral gifts designed to turn everyday moments into something memorable.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1596436889106-be35e843f974?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:type" content="website">
+
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                Antigravity<span>Flowers</span>
+            </a>
+
+            <!-- Desktop Nav Menu -->
+            <div class="collapse navbar-collapse d-none d-lg-flex justify-content-center" id="desktopNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Navbar Action Icons -->
+            <div class="d-flex align-items-center gap-2">
+                
+                <!-- Desktop icons: hidden on mobile/tab (d-none d-lg-flex) -->
+                <div class="d-none d-lg-flex align-items-center gap-2">
+                    <a href="wishlist.html" class="nav-icon-btn" aria-label="View Wishlist">
+                        <i class="bi bi-heart"></i>
+                        <span class="nav-icon-badge wishlist-count-badge" style="display:none;">0</span>
+                    </a>
+                    <button class="nav-icon-btn cart-toggle-btn" aria-label="View Shopping Cart">
+                        <i class="bi bi-bag"></i>
+                        <span class="nav-icon-badge cart-count-badge" style="display:none;">0</span>
+                    </button>
+                    <a href="login.html" class="nav-icon-btn nav-account-icon-btn" aria-label="Customer Account">
+                        <i class="bi bi-person"></i>
+                    </a>
+                </div>
+
+                <!-- Hamburger menu toggle: visible on mobile/tab (d-lg-none) -->
+                <button class="nav-icon-btn d-lg-none" id="mobile-hamburger-toggle" aria-label="Open Navigation Menu">
+                    <i class="bi bi-list fs-3"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="offcanvas-right-custom" id="mobile-nav-menu">
+        <div class="p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <span class="navbar-brand">Menu</span>
+                <button class="btn btn-close" id="mobile-nav-close" aria-label="Close Navigation"></button>
+            </div>
+            
+            <!-- Mobile Menu Links: Same as Desktop Navbar -->
+            <ul class="list-unstyled mb-4">
+                <li class="py-2 border-bottom"><a href="index.html" class="text-primary d-block fw-semibold">Home</a></li>
+                <li class="py-2 border-bottom"><a href="shop.html" class="text-primary d-block fw-semibold">Shop</a></li>
+                <li class="py-2 border-bottom"><a href="about.html" class="text-primary d-block fw-semibold">About</a></li>
+                <li class="py-2 border-bottom"><a href="blog.html" class="text-primary d-block fw-semibold">Blog</a></li>
+                <li class="py-2 border-bottom"><a href="contact.html" class="text-primary d-block fw-semibold">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Action Icons: Wishlist, Cart, Account inside menu drawer -->
+            <div class="mt-auto border-top pt-4">
+                <div class="d-flex justify-content-around align-items-center">
+                    <a href="wishlist.html" class="nav-icon-btn text-center text-primary text-decoration-none" aria-label="View Wishlist">
+                        <i class="bi bi-heart fs-3"></i>
+                        <span class="d-block small text-secondary mt-1">Wishlist <span class="wishlist-count-badge">0</span></span>
+                    </a>
+                    <button class="nav-icon-btn cart-toggle-btn text-center text-primary border-0 bg-transparent" aria-label="View Shopping Cart">
+                        <i class="bi bi-bag fs-3"></i>
+                        <span class="d-block small text-secondary mt-1">Cart <span class="cart-count-badge">0</span></span>
+                    </button>
+                    <a href="login.html" class="nav-icon-btn text-center text-primary text-decoration-none" aria-label="Customer Account">
+                        <i class="bi bi-person fs-3"></i>
+                        <span class="d-block small text-secondary mt-1">Account</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-header">
+            <h5 class="mb-0 font-serif">Your Flowers Bag</h5>
+            <button class="btn-close cart-drawer-close" aria-label="Close Shopping Cart"></button>
+        </div>
+        <div class="cart-drawer-body" id="cart-drawer-items"></div>
+        <div class="cart-drawer-footer" id="cart-drawer-totals"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero-slider" style="background-image: url('https://images.unsplash.com/photo-1562240020-ce31ccb0fa7d?auto=format&fit=crop&w=1920&q=80');">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="hero-content text-center mx-auto">
+                        <span class="badge-premium mb-3 d-inline-block">Curated Botanical Luxury</span>
+                        <h1>Flowers That Make Every Moment Bloom.</h1>
+                        <p>Freshly arranged bouquets and thoughtful floral gifts, designed to turn everyday moments into something memorable. Cultivated sustainably, designed artistically.</p>
+                        <div class="d-flex flex-wrap gap-3 justify-content-center">
+                            <a href="shop.html" class="btn btn-premium">Shop Flowers</a>
+                            <a href="#occasions" class="btn btn-premium-outline btn-premium-outline-hero text-white" style="border-color:white; color:white;">Explore Occasions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Delivery Selector -->
+    <section class="delivery-quick-selector container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="delivery-selector-card shadow">
+                    <h5 class="mb-3 font-serif"><i class="bi bi-truck me-2 text-accent"></i>Check Delivery Availability</h5>
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label text-secondary" style="font-size:0.8rem;">Deliver to</label>
+                            <input type="text" id="delivery-postcode" class="form-control" placeholder="Enter pincode / city (e.g. 110001)">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label text-secondary" style="font-size:0.8rem;">Delivery Date</label>
+                            <input type="date" id="delivery-date" class="form-control">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label text-secondary" style="font-size:0.8rem;">Delivery Time</label>
+                            <select id="delivery-time-select" class="form-select">
+                                <option value="Morning">Morning (8 AM - 12 PM)</option>
+                                <option value="Afternoon" selected>Afternoon (12 PM - 4 PM)</option>
+                                <option value="Evening">Evening (4 PM - 8 PM)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button id="check-postcode-btn" class="btn btn-premium w-100 py-2">Check</button>
+                        </div>
+                    </div>
+                    <span id="postcode-availability-feedback" style="display:none; font-size:0.85rem;"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop By Occasion -->
+    <section class="py-5 mt-5" id="occasions">
+        <div class="container py-3">
+            <div class="text-center mb-5 reveal-up">
+                <span class="text-uppercase text-secondary font-monospace" style="font-size:0.8rem; letter-spacing:2px;">Handpicked Arrangements</span>
+                <h2 class="mt-2">Shop by Occasion</h2>
+                <div class="mx-auto bg-accent" style="width: 50px; height: 2px; margin-top: 15px;"></div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-4 reveal-up">
+                    <div class="occasion-card">
+                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80" alt="Birthday flowers">
+                        <div class="occasion-overlay">
+                            <h3>Birthday</h3>
+                            <p>Bright celebratory bouquets designed to bring joy and light.</p>
+                            <a href="shop.html?occasion=Birthday" class="btn-link">Explore</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4 reveal-up">
+                    <div class="occasion-card">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" alt="Anniversary flowers">
+                        <div class="occasion-overlay">
+                            <h3>Anniversary</h3>
+                            <p>Elegant romantic arrangements to mark beautiful milestones.</p>
+                            <a href="shop.html?occasion=Anniversary" class="btn-link">Explore</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4 reveal-up">
+                    <div class="occasion-card">
+                        <img src="https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=600&q=80" alt="Romantic roses">
+                        <div class="occasion-overlay">
+                            <h3>Romance</h3>
+                            <p>Lush velvet roses and intimate floral arrangements.</p>
+                            <a href="shop.html?occasion=Romance" class="btn-link">Explore</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4 reveal-up">
+                    <div class="occasion-card">
+                        <img src="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=600&q=80" alt="Congratulations flowers">
+                        <div class="occasion-overlay">
+                            <h3>Congratulations</h3>
+                            <p>Fresh, vibrant arrangements to celebrate achievements.</p>
+                            <a href="shop.html?occasion=Congratulations" class="btn-link">Explore</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4 reveal-up">
+                    <div class="occasion-card">
+                        <img src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&w=600&q=80" alt="Sympathy flowers">
+                        <div class="occasion-overlay">
+                            <h3>Sympathy</h3>
+                            <p>Elegant, quiet arrangements that express warmth and care.</p>
+                            <a href="shop.html?occasion=Sympathy" class="btn-link">Explore</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4 reveal-up">
+                    <div class="occasion-card">
+                        <img src="https://images.unsplash.com/photo-1533616688419-b7a585564566?auto=format&fit=crop&w=600&q=80" alt="Thank You flowers">
+                        <div class="occasion-overlay">
+                            <h3>Thank You</h3>
+                            <p>Thoughtful mixed field bouquets that say it all.</p>
+                            <a href="shop.html?occasion=Thank+You" class="btn-link">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="py-5 bg-light">
+        <div class="container py-3">
+            <div class="d-flex justify-content-between align-items-end mb-5 reveal-up">
+                <div>
+                    <span class="text-uppercase text-secondary font-monospace" style="font-size:0.8rem; letter-spacing:2px;">Most Popular Gifts</span>
+                    <h2 class="mt-2 mb-0">Our Best Sellers</h2>
+                </div>
+                <a href="shop.html" class="btn btn-premium-outline btn-sm">View All Best Sellers</a>
+            </div>
+            <div class="row" id="best-sellers-home-grid"></div>
+        </div>
+    </section>
+
+    <!-- Seasonal Collection -->
+    <section class="py-5 my-3 position-relative text-white" style="background-image: url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; min-height: 450px; display: flex; align-items: center;">
+        <div class="position-absolute top-0 left-0 w-100 h-100" style="background-color: rgba(38, 58, 46, 0.7); z-index: 1;"></div>
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="row py-5 justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <span class="text-uppercase text-accent-secondary font-monospace" style="font-size:0.8rem; letter-spacing:2px;">Seasonal Spotlight</span>
+                    <h2 class="text-white mt-2 mb-4 font-serif display-4">The Summer Blooms Collection</h2>
+                    <p class="text-light mb-4 fs-5 leading-relaxed">Introducing a curation of wild ranunculus, peach spray roses, and field dahlias, crafted to bring the warmth and light of summer gardens directly into your living room.</p>
+                    <a href="shop.html?search=Mixed" class="btn btn-premium">Explore the Collection</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-5 my-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0 reveal-left">
+                    <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80" alt="Sustainable florist" class="img-fluid rounded shadow-lg">
+                </div>
+                <div class="col-lg-7 ps-lg-5 reveal-right">
+                    <span class="text-uppercase text-secondary font-monospace" style="font-size:0.8rem; letter-spacing:2px;">Our Philosophy</span>
+                    <h2 class="mt-2 mb-4">A Greener Way to Bloom</h2>
+                    <p class="text-secondary mb-4">We believe that flowers should bring joy to both the receiver and the planet. That is why we are committed to ethical practices across our entire chain, supporting farms that pay fair wages and protect regional ecosystems.</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h5><i class="bi bi-flower1 text-accent me-2"></i>Artisanal Designs</h5>
+                            <p class="text-secondary small">Each arrangement is individually styled by master florists, ensuring unique bouquets that feel personal.</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5><i class="bi bi-globe-americas text-accent me-2"></i>Sustainable Sourcing</h5>
+                            <p class="text-secondary small">We source our blooms directly from certified clean-farms, reducing carbon footprints by omitting wholesale stops.</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5><i class="bi bi-box2-heart text-accent me-2"></i>Zero-Plastic Wraps</h5>
+                            <p class="text-secondary small">All arrangements are wrapped in recyclable Kraft paper, linen, and tied with natural jute twine.</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5><i class="bi bi-truck text-accent me-2"></i>Careful Handling</h5>
+                            <p class="text-secondary small">Our delivery fleet is climate-controlled, ensuring delicate petals arrive crisp and hydrated.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wedding Styling -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center flex-lg-row-reverse">
+                <div class="col-lg-5 mb-4 mb-lg-0 reveal-right">
+                    <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=800&q=80" alt="Wedding centerpieces" class="img-fluid rounded shadow-lg">
+                </div>
+                <div class="col-lg-7 pe-lg-5 reveal-left">
+                    <span class="text-uppercase text-secondary font-monospace" style="font-size:0.8rem; letter-spacing:2px;">Events and Celebrations</span>
+                    <h2 class="mt-2 mb-4">Floral Styling for Weddings & Corporate Dinners</h2>
+                    <p class="text-secondary mb-4">From breath-taking bridal bouquets and ceremony arches to sophisticated table runners and corporate gala installations, we turn event visions into botanical realities.</p>
+                    <div class="d-flex gap-3">
+                        <a href="about.html#consultation" class="btn btn-premium">Request Consultation</a>
+                        <a href="about.html" class="btn btn-premium-outline">Explore Services</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5 my-5">
+        <div class="container">
+            <div class="text-center mb-5 reveal-up">
+                <span class="text-uppercase text-secondary font-monospace" style="font-size:0.8rem; letter-spacing:2px;">Customer Voicings</span>
+                <h2 class="mt-2">Trusted by Flower Enthusiasts</h2>
+                <div class="mx-auto bg-accent" style="width: 50px; height: 2px; margin-top: 15px;"></div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-4 reveal-up">
+                    <div class="card border-0 shadow-sm h-100 p-4">
+                        <div class="text-warning mb-3">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-secondary font-serif italic mb-4" style="font-size:1.1rem; font-style:italic;">"The Blush Garden Bouquet arrived exactly at 10 AM, and the lilies were so fresh that they bloomed for a full ten days. Beautiful packaging too!"</p>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold me-3" style="width: 44px; height: 44px;">AR</div>
+                            <div>
+                                <h6 class="mb-0 text-primary">Aishwarya Roy</h6>
+                                <small class="text-muted"><i class="bi bi-patch-check-fill text-success me-1"></i> Verified Purchaser</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4 reveal-up">
+                    <div class="card border-0 shadow-sm h-100 p-4">
+                        <div class="text-warning mb-3">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-secondary font-serif italic mb-4" style="font-size:1.1rem; font-style:italic;">"I requested a customized greeting card message and vase with their red rose velvet box. The recipient was absolutely stunned by the presentation."</p>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold me-3" style="width: 44px; height: 44px;">VK</div>
+                            <div>
+                                <h6 class="mb-0 text-primary">Vikram Kapoor</h6>
+                                <small class="text-muted"><i class="bi bi-patch-check-fill text-success me-1"></i> Verified Purchaser</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4 reveal-up">
+                    <div class="card border-0 shadow-sm h-100 p-4">
+                        <div class="text-warning mb-3">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                        </div>
+                        <p class="text-secondary font-serif italic mb-4" style="font-size:1.1rem; font-style:italic;">"Outstanding customer care team! I had to modify my delivery date by a day because of sudden travel, and they adjusted it immediately without hassle."</p>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold me-3" style="width: 44px; height: 44px;">SM</div>
+                            <div>
+                                <h6 class="mb-0 text-primary">Samantha Mehta</h6>
+                                <small class="text-muted"><i class="bi bi-patch-check-fill text-success me-1"></i> Verified Purchaser</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <!-- Column 1: Brand & Contact -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="navbar-brand">Antigravity<span>Flowers</span></h5>
+                    <p class="text-secondary small mt-3">An online destination for curated botanical luxury, crafted hand-tied bouquets, and sustainable plants for premium gifting.</p>
+                    <p class="text-secondary small mb-1"><i class="bi bi-geo-alt me-2 text-accent"></i> Connaught Place, New Delhi</p>
+                    <p class="text-secondary small mb-1"><i class="bi bi-telephone me-2 text-accent"></i> +91 11 4056 9800</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Shop & Services -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>Shop & Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="shop.html">All Flowers & Bouquets</a></li>
+                        <li><a href="shop.html?category=Plants">Indoor Plants</a></li>
+                        <li><a href="shop.html?category=Flower+Boxes">Flower Boxes</a></li>
+                        <li><a href="about.html#subscriptions">Flower Subscriptions</a></li>
+                        <li><a href="about.html#consultation">Weddings & Events Consultation</a></li>
+                        <li><a href="about.html#consultation">Corporate Gifting Quotes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Occasions & Care -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>Occasions & Care</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="shop.html?occasion=Birthday">Birthday Blooms</a></li>
+                        <li><a href="shop.html?occasion=Anniversary">Anniversary Arrangements</a></li>
+                        <li><a href="shop.html?occasion=Romance">Romance & Roses</a></li>
+                        <li><a href="about.html#faq">FAQ & Help Desk</a></li>
+                        <li><a href="about.html#delivery">Delivery Information</a></li>
+                        <li><a href="checkout.html#track">Order Tracking</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="col-lg-3 col-md-6">
+                    <h5>Subscribe to Botanical Letters</h5>
+                    <p class="text-secondary small mb-3">Sign up to receive garden styling tips, special flower discounts, and collection launches.</p>
+                    <form id="newsletter-subscribe-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your Email Address" required style="border-radius:0;">
+                            <button type="submit" class="btn btn-premium px-3">Join</button>
+                        </div>
+                    </form>
+                    <p class="text-secondary small mt-3" style="font-size: 0.75rem;"><i class="bi bi-shield-lock-fill text-accent me-1"></i> We respect your privacy.</p>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
+                <div class="small mb-3 mb-md-0">
+                    &copy; 2026 Antigravity Flowers Boutique. All rights reserved.
+                </div>
+                <div class="d-flex gap-3 small">
+                    <a href="about.html" class="text-secondary">Privacy Policy</a>
+                    <a href="about.html" class="text-secondary">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS Scripts -->
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/wishlist.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/delivery.js"></script>
+    <script src="assets/js/search.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/js/animations.js"></script>
+
+    <!-- Custom homepage product rendering script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.getElementById("best-sellers-home-grid");
+            if (container) {
+                const items = getBestSellers().slice(0, 4);
+                container.innerHTML = "";
+                items.forEach(product => {
+                    const originalHtml = product.originalPrice > product.price ? 
+                        `<span class="product-old-price">₹${product.originalPrice.toLocaleString('en-IN')}</span>` : '';
+                    const badgeHtml = product.originalPrice > product.price ? 
+                        `<span class="badge badge-accent card-badge">Sale</span>` : '';
+                    const ratingStars = Array(Math.floor(product.rating)).fill('<i class="bi bi-star-fill text-warning"></i>').join('') +
+                        (product.rating % 1 !== 0 ? '<i class="bi bi-star-half text-warning"></i>' : '');
+
+                    const cardHtml = `
+                        <div class="col-lg-3 col-md-6 mb-4 reveal-up">
+                            <div class="product-card">
+                                ${badgeHtml}
+                                <button class="wishlist-btn wishlist-toggle-btn ${isInWishlist(product.id) ? 'active' : ''}" data-product-id="${product.id}">
+                                    <i class="bi ${isInWishlist(product.id) ? 'bi-heart-fill' : 'bi-heart'}"></i>
+                                </button>
+                                <div class="img-container">
+                                    <a href="flower-details.html?id=${product.id}">
+                                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                                    </a>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-tag">${product.flowerType} / ${product.occasion}</div>
+                                    <h4 class="product-title">
+                                        <a href="flower-details.html?id=${product.id}">${product.name}</a>
+                                    </h4>
+                                    <div class="product-rating">
+                                        ${ratingStars}
+                                        <span>${product.rating} (${product.reviewsCount} reviews)</span>
+                                    </div>
+                                    <div class="product-price-container">
+                                        <span class="product-price">₹${product.price.toLocaleString('en-IN')}</span>
+                                        ${originalHtml}
+                                    </div>
+                                    <div class="product-variants">Size: Standard</div>
+                                    <button class="btn add-to-cart-btn" onclick="quickAddCart(${product.id})">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += cardHtml;
+                });
+                if (typeof initWishlistBtns === "function") {
+                    initWishlistBtns();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

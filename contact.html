@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Our Botanical Boutique | Antigravity Florist</title>
+    <meta name="description" content="Visit our florist boutique in Connaught Place, New Delhi. Reach out for custom bouquet queries, delivery schedule updates, or phone orders.">
+    <link rel="canonical" href="https://www.antigravityflowers.com/contact">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Contact Us | Antigravity Florist">
+    <meta property="og:description" content="Reach our floral design desk or visit our boutique.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1562240020-ce31ccb0fa7d?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:type" content="website">
+
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                Antigravity<span>Flowers</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse d-none d-lg-flex justify-content-center" id="desktopNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Navbar Action Icons -->
+            <div class="d-flex align-items-center gap-2">
+                
+                <!-- Desktop icons: hidden on mobile/tab (d-none d-lg-flex) -->
+                <div class="d-none d-lg-flex align-items-center gap-2">
+                    <a href="wishlist.html" class="nav-icon-btn" aria-label="View Wishlist">
+                        <i class="bi bi-heart"></i>
+                        <span class="nav-icon-badge wishlist-count-badge" style="display:none;">0</span>
+                    </a>
+                    <button class="nav-icon-btn cart-toggle-btn" aria-label="View Shopping Cart">
+                        <i class="bi bi-bag"></i>
+                        <span class="nav-icon-badge cart-count-badge" style="display:none;">0</span>
+                    </button>
+                    <a href="login.html" class="nav-icon-btn nav-account-icon-btn" aria-label="Customer Account">
+                        <i class="bi bi-person"></i>
+                    </a>
+                </div>
+
+                <!-- Hamburger menu toggle: visible on mobile/tab (d-lg-none) -->
+                <button class="nav-icon-btn d-lg-none" id="mobile-hamburger-toggle" aria-label="Open Navigation Menu">
+                    <i class="bi bi-list fs-3"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="offcanvas-right-custom" id="mobile-nav-menu">
+        <div class="p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <span class="navbar-brand">Menu</span>
+                <button class="btn btn-close" id="mobile-nav-close" aria-label="Close Navigation"></button>
+            </div>
+            
+            <!-- Mobile Menu Links: Same as Desktop Navbar -->
+            <ul class="list-unstyled mb-4">
+                <li class="py-2 border-bottom"><a href="index.html" class="text-primary d-block fw-semibold">Home</a></li>
+                <li class="py-2 border-bottom"><a href="shop.html" class="text-primary d-block fw-semibold">Shop</a></li>
+                <li class="py-2 border-bottom"><a href="about.html" class="text-primary d-block fw-semibold">About</a></li>
+                <li class="py-2 border-bottom"><a href="blog.html" class="text-primary d-block fw-semibold">Blog</a></li>
+                <li class="py-2 border-bottom"><a href="contact.html" class="text-primary d-block fw-semibold">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Action Icons: Wishlist, Cart, Account inside menu drawer -->
+            <div class="mt-auto border-top pt-4">
+                <div class="d-flex justify-content-around align-items-center">
+                    <a href="wishlist.html" class="nav-icon-btn text-center text-primary text-decoration-none" aria-label="View Wishlist">
+                        <i class="bi bi-heart fs-3"></i>
+                        <span class="d-block small text-secondary mt-1">Wishlist <span class="wishlist-count-badge">0</span></span>
+                    </a>
+                    <button class="nav-icon-btn cart-toggle-btn text-center text-primary border-0 bg-transparent" aria-label="View Shopping Cart">
+                        <i class="bi bi-bag fs-3"></i>
+                        <span class="d-block small text-secondary mt-1">Cart <span class="cart-count-badge">0</span></span>
+                    </button>
+                    <a href="login.html" class="nav-icon-btn text-center text-primary text-decoration-none" aria-label="Customer Account">
+                        <i class="bi bi-person fs-3"></i>
+                        <span class="d-block small text-secondary mt-1">Account</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-header">
+            <h5 class="mb-0 font-serif">Your Flowers Bag</h5>
+            <button class="btn-close cart-drawer-close" aria-label="Close Shopping Cart"></button>
+        </div>
+        <div class="cart-drawer-body" id="cart-drawer-items"></div>
+        <div class="cart-drawer-footer" id="cart-drawer-totals"></div>
+    </div>
+
+    <!-- Page Header Banner -->
+    <section class="py-5 bg-light mt-5" style="background-image: url('https://images.unsplash.com/photo-1562240020-ce31ccb0fa7d?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; min-height: 220px; display: flex; align-items: center; position: relative;">
+        <div class="position-absolute top-0 left-0 w-100 h-100" style="background-color: rgba(38, 58, 46, 0.4); z-index: 1;"></div>
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="text-white py-3 text-center">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2 justify-content-center" style="font-size:0.8rem; text-transform:uppercase;">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-light">Home</a></li>
+                        <li class="breadcrumb-item active text-white" aria-current="page">Contact</li>
+                    </ol>
+                </nav>
+                <h1 class="text-white font-serif mb-0">Get in Touch with our Stylists</h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <main class="py-5">
+        <div class="container">
+            <div class="row">
+                
+                <!-- Contact info panel -->
+                <div class="col-lg-5 mb-5 mb-lg-0 reveal-left">
+                    <span class="text-uppercase text-secondary font-monospace" style="font-size:0.8rem; letter-spacing:2px;">Visit Us</span>
+                    <h2 class="mt-2 mb-4 font-serif">Boutique Coordinates</h2>
+                    <p class="text-secondary mb-5">Drop by our physical flower shop or call our design desk directly to discuss bespoke arrangements.</p>
+
+                    <div class="d-flex mb-4">
+                        <div class="bg-light text-primary rounded-circle d-flex align-items-center justify-content-center me-3 shadow-sm" style="width: 50px; height: 50px; min-width: 50px;">
+                            <i class="bi bi-geo-alt fs-5"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-serif">Boutique Address</h5>
+                            <p class="text-secondary small">Block E, Connaught Place, New Delhi, Delhi 110001</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-4">
+                        <div class="bg-light text-primary rounded-circle d-flex align-items-center justify-content-center me-3 shadow-sm" style="width: 50px; height: 50px; min-width: 50px;">
+                            <i class="bi bi-telephone fs-5"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-serif">Design Desk / Direct Orders</h5>
+                            <p class="text-secondary small mb-0">Phone: +91 11 4056 9800</p>
+                            <p class="text-secondary small">Email: boutique@antigravityflowers.com</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-4">
+                        <div class="bg-light text-primary rounded-circle d-flex align-items-center justify-content-center me-3 shadow-sm" style="width: 50px; height: 50px; min-width: 50px;">
+                            <i class="bi bi-clock fs-5"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-serif">Boutique Hours</h5>
+                            <p class="text-secondary small mb-1">Monday - Saturday: 8:00 AM - 8:00 PM</p>
+                            <p class="text-secondary small">Sunday: 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+
+                    <!-- Connect / Social Panel -->
+                    <div class="mt-4 pt-2">
+                        <h5 class="font-serif mb-3">Connect With Us</h5>
+                        <div class="social-icons" style="margin-left: -5px;">
+                            <a href="#" aria-label="Facebook" style="width: 38px; height: 38px; border-radius: 50%; background-color: var(--background); display: inline-flex; align-items: center; justify-content: center; margin-right: 8px; color: var(--primary); text-decoration: none; transition: background-color 0.3s, color 0.3s;"><i class="bi bi-facebook"></i></a>
+                            <a href="#" aria-label="Instagram" style="width: 38px; height: 38px; border-radius: 50%; background-color: var(--background); display: inline-flex; align-items: center; justify-content: center; margin-right: 8px; color: var(--primary); text-decoration: none; transition: background-color 0.3s, color 0.3s;"><i class="bi bi-instagram"></i></a>
+                            <a href="#" aria-label="Pinterest" style="width: 38px; height: 38px; border-radius: 50%; background-color: var(--background); display: inline-flex; align-items: center; justify-content: center; margin-right: 8px; color: var(--primary); text-decoration: none; transition: background-color 0.3s, color 0.3s;"><i class="bi bi-pinterest"></i></a>
+                            <a href="#" aria-label="Twitter" style="width: 38px; height: 38px; border-radius: 50%; background-color: var(--background); display: inline-flex; align-items: center; justify-content: center; margin-right: 8px; color: var(--primary); text-decoration: none; transition: background-color 0.3s, color 0.3s;"><i class="bi bi-twitter-x"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form and Map -->
+                <div class="col-lg-7 ps-lg-5 reveal-right">
+                    <div class="card border-0 shadow-sm p-4 mb-4">
+                        <h3 class="font-serif mb-4 text-primary">Send a Direct Message</h3>
+                        <form id="contact-message-form">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-secondary small">Full Name</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-secondary small">Email Address</label>
+                                    <input type="email" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-secondary small">Query Topic</label>
+                                <select class="form-select">
+                                    <option value="Delivery status">Delivery Status Update</option>
+                                    <option value="Bespoke orders">Bespoke Design Inquiry</option>
+                                    <option value="Wholesale">Corporate Account setup</option>
+                                    <option value="Other">Other general inquiry</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-secondary small">Your Message</label>
+                                <textarea class="form-control" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-premium w-100 py-3">Send Message</button>
+                        </form>
+                    </div>
+
+                    <!-- Real Embedded Interactive Google Map -->
+                    <div class="ratio ratio-21x9 rounded shadow-sm overflow-hidden mb-2">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.9967732152643!2d77.2166666!3d28.6304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd37e2213d2f%3A0xe56230f6a27e7d6b!2sConnaught%20Place%2C%20New%20Delhi%2C%20Delhi%20110001!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <!-- Column 1: Brand & Contact -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="navbar-brand">Antigravity<span>Flowers</span></h5>
+                    <p class="text-secondary small mt-3">An online destination for curated botanical luxury, crafted hand-tied bouquets, and sustainable plants for premium gifting.</p>
+                    <p class="text-secondary small mb-1"><i class="bi bi-geo-alt me-2 text-accent"></i> Connaught Place, New Delhi</p>
+                    <p class="text-secondary small mb-1"><i class="bi bi-telephone me-2 text-accent"></i> +91 11 4056 9800</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Shop & Services -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>Shop & Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="shop.html">All Flowers & Bouquets</a></li>
+                        <li><a href="shop.html?category=Plants">Indoor Plants</a></li>
+                        <li><a href="shop.html?category=Flower+Boxes">Flower Boxes</a></li>
+                        <li><a href="about.html#subscriptions">Flower Subscriptions</a></li>
+                        <li><a href="about.html#consultation">Weddings & Events Consultation</a></li>
+                        <li><a href="about.html#consultation">Corporate Gifting Quotes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Occasions & Care -->
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>Occasions & Care</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="shop.html?occasion=Birthday">Birthday Blooms</a></li>
+                        <li><a href="shop.html?occasion=Anniversary">Anniversary Arrangements</a></li>
+                        <li><a href="shop.html?occasion=Romance">Romance & Roses</a></li>
+                        <li><a href="about.html#faq">FAQ & Help Desk</a></li>
+                        <li><a href="about.html#delivery">Delivery Information</a></li>
+                        <li><a href="checkout.html#track">Order Tracking</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="col-lg-3 col-md-6">
+                    <h5>Subscribe to Botanical Letters</h5>
+                    <p class="text-secondary small mb-3">Sign up to receive garden styling tips, special flower discounts, and collection launches.</p>
+                    <form id="newsletter-subscribe-form">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your Email Address" required style="border-radius:0;">
+                            <button type="submit" class="btn btn-premium px-3">Join</button>
+                        </div>
+                    </form>
+                    <p class="text-secondary small mt-3" style="font-size: 0.75rem;"><i class="bi bi-shield-lock-fill text-accent me-1"></i> We respect your privacy.</p>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
+                <div class="small mb-3 mb-md-0">
+                    &copy; 2026 Antigravity Flowers Boutique. All rights reserved.
+                </div>
+                <div class="d-flex gap-3 small">
+                    <a href="about.html" class="text-secondary">Privacy Policy</a>
+                    <a href="about.html" class="text-secondary">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS Scripts -->
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/wishlist.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/search.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/js/animations.js"></script>
+</body>
+</html>
