@@ -41,7 +41,7 @@ function updateWishlistBadges() {
     const badges = document.querySelectorAll(".wishlist-count-badge");
     badges.forEach(badge => {
         badge.textContent = wishlist.length;
-        badge.style.display = wishlist.length > 0 ? "flex" : "none";
+        badge.style.display = wishlist.length > 0 ? "" : "none";
     });
 }
 

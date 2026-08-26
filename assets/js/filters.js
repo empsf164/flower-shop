@@ -59,16 +59,21 @@ function initFilters() {
     });
 
     // Bind price range sliders
-    const priceSlider = document.getElementById("price-range-slider");
-    const priceDisplay = document.getElementById("price-range-display");
-    if (priceSlider && priceDisplay) {
-        priceSlider.addEventListener("input", (e) => {
+    const priceSliders = document.querySelectorAll(".price-range-slider");
+    const priceDisplays = document.querySelectorAll(".price-range-display");
+    priceSliders.forEach(slider => {
+        slider.addEventListener("input", (e) => {
             const val = parseInt(e.target.value);
             activeFilters.maxPrice = val;
-            priceDisplay.textContent = `₹0 - ₹${val.toLocaleString('en-IN')}`;
+            
+            // Sync all slider inputs and text displays
+            priceSliders.forEach(s => s.value = val);
+            priceDisplays.forEach(d => {
+                d.textContent = `₹0 - ₹${val.toLocaleString('en-IN')}`;
+            });
             applyAllFilters();
         });
-    }
+    });
 
     // Bind sorting dropdown
     const sortDropdown = document.getElementById("sort-by-selector");
@@ -127,6 +132,13 @@ function syncFilterUIElements() {
     // Sync flower checkboxes
     document.querySelectorAll(".filter-flower-checkbox").forEach(chk => {
         chk.checked = activeFilters.flowerType.includes(chk.value);
+    });
+    // Sync price range sliders
+    document.querySelectorAll(".price-range-slider").forEach(s => {
+        s.value = activeFilters.maxPrice;
+    });
+    document.querySelectorAll(".price-range-display").forEach(d => {
+        d.textContent = `₹0 - ₹${activeFilters.maxPrice.toLocaleString('en-IN')}`;
     });
     // Sync search displays if present
     const searchDisplay = document.getElementById("active-search-indicator");

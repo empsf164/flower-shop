@@ -30,7 +30,7 @@
                             </a>
                         </div>
 
-                        <h2 class="font-serif mb-2 text-center text-primary">Join the Botanical Boutique</h2>
+                        <h2 class="font-serif mb-2 text-center text-primary fs-3">Join the Botanical Boutique</h2>
                         <p class="text-center text-secondary small mb-4">Create your secure customer account profile</p>
                         
                         <form id="signup-demo-form" onsubmit="handleSignupSubmit(event)">
@@ -50,11 +50,21 @@
                             </div>
                             <div class="mb-3 text-start">
                                 <label class="form-label text-secondary small">Password</label>
-                                <input type="password" id="signup-pass" class="form-control" required>
+                                <div class="input-group">
+                                    <input type="password" id="signup-pass" class="form-control border-end-0" required>
+                                    <span class="input-group-text bg-transparent border-start-0 toggle-password-btn" data-target="signup-pass" style="cursor: pointer; color: var(--text-secondary);">
+                                        <i class="bi bi-eye toggle-password-icon"></i>
+                                    </span>
+                                </div>
                             </div>
                             <div class="mb-4 text-start">
                                 <label class="form-label text-secondary small">Confirm Password</label>
-                                <input type="password" id="signup-confirm-pass" class="form-control" required>
+                                <div class="input-group">
+                                    <input type="password" id="signup-confirm-pass" class="form-control border-end-0" required>
+                                    <span class="input-group-text bg-transparent border-start-0 toggle-password-btn" data-target="signup-confirm-pass" style="cursor: pointer; color: var(--text-secondary);">
+                                        <i class="bi bi-eye toggle-password-icon"></i>
+                                    </span>
+                                </div>
                             </div>
                             
                             <div class="form-check mb-4 text-start">
@@ -65,6 +75,21 @@
                             </div>
 
                             <button type="submit" class="btn btn-premium w-100 py-3">Register Account</button>
+
+                            <!-- Social Signup Integration with Branded Social Icons -->
+                            <div class="text-center my-4 position-relative">
+                                <hr class="my-3">
+                                <span class="bg-white px-2 position-absolute top-50 start-50 translate-middle small text-secondary">Or Register With</span>
+                            </div>
+
+                            <div class="d-flex justify-content-center gap-2 mb-2">
+                                <a href="#" class="btn btn-outline-light border text-secondary w-50 py-2 d-flex align-items-center justify-content-center gap-2 social-login-btn">
+                                    <i class="bi bi-google" style="color: #DB4437;"></i> <span class="small fw-semibold">Google</span>
+                                </a>
+                                <a href="#" class="btn btn-outline-light border text-secondary w-50 py-2 d-flex align-items-center justify-content-center gap-2 social-login-btn">
+                                    <i class="bi bi-facebook" style="color: #1877F2;"></i> <span class="small fw-semibold">Facebook</span>
+                                </a>
+                            </div>
                         </form>
 
                         <div class="text-center mt-4 text-secondary small">
@@ -90,6 +115,21 @@
     <script src="assets/js/animations.js"></script>
 
     <script>
+        // Password Visibility Toggle Logic for Sign Up Fields
+        document.querySelectorAll(".toggle-password-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const targetId = btn.getAttribute("data-target");
+                const input = document.getElementById(targetId);
+                const icon = btn.querySelector(".toggle-password-icon");
+                if (input && icon) {
+                    const type = input.getAttribute("type") === "password" ? "text" : "password";
+                    input.setAttribute("type", type);
+                    icon.classList.toggle("bi-eye");
+                    icon.classList.toggle("bi-eye-slash");
+                }
+            });
+        });
+
         function handleSignupSubmit(e) {
             e.preventDefault();
             const email = document.getElementById("signup-email").value;
@@ -103,7 +143,7 @@
 
             localStorage.setItem("userEmail", email);
             localStorage.setItem("authStatus", "true");
-            showToast("Registration Completed", `Thank you! Your profile has been registered as <b>${email}</b>.`);
+            showToast("Registration Completed", `Account registered for <b>${email}</b> successfully!`);
             setTimeout(() => {
                 window.location.href = "index.html";
             }, 1500);

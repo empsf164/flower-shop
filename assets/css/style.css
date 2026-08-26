@@ -305,7 +305,7 @@ footer .footer-bottom {
     color: var(--text-secondary);
 }
 
-footer .social-icons a {
+.social-icons a {
     width: 36px;
     height: 36px;
     border-radius: 50%;
@@ -315,9 +315,10 @@ footer .social-icons a {
     justify-content: center;
     margin-right: 10px;
     color: var(--primary);
+    transition: var(--transition-smooth);
 }
 
-footer .social-icons a:hover {
+.social-icons a:hover {
     background-color: var(--accent);
     color: white;
     transform: translateY(-2px);
@@ -895,4 +896,30 @@ select:focus-visible,
 input:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+}
+
+/* Social Login Buttons Hover */
+.social-login-btn {
+    transition: all var(--transition-smooth) !important;
+}
+
+.social-login-btn:hover {
+    background-color: var(--background) !important;
+    border-color: var(--border-color) !important;
+    color: var(--primary) !important;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Responsive Hero and Banner Heading Font Sizes */
+@media (max-width: 991px) {
+    h1 {
+        font-size: 2.4rem !important;
+    }
+}
+
+@media (max-width: 575px) {
+    h1 {
+        font-size: 1.8rem !important;
+    }
 }

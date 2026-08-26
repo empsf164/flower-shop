@@ -179,7 +179,7 @@ function updateCartBadges() {
     const badges = document.querySelectorAll(".cart-count-badge");
     badges.forEach(badge => {
         badge.textContent = totalQty;
-        badge.style.display = totalQty > 0 ? "flex" : "none";
+        badge.style.display = totalQty > 0 ? "" : "none";
     });
 }
 

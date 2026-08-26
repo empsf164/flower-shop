@@ -34,7 +34,7 @@
                             </a>
                         </div>
 
-                        <h2 class="font-serif mb-2 text-center text-primary">Welcome Back</h2>
+                        <h2 class="font-serif mb-2 text-center text-primary fs-3">Welcome Back</h2>
                         <p class="text-center text-secondary small mb-4">Sign in to your customer account profile</p>
 
                         <form id="login-demo-form" onsubmit="handleLoginSubmit(event)">
@@ -44,22 +44,41 @@
                                     required>
                             </div>
                             <div class="mb-3 text-start">
-                                <div class="d-flex justify-content-between">
-                                    <label class="form-label text-secondary small">Password</label>
-                                    <a href="#" onclick="showForgotPassword()"
-                                        class="text-accent small text-decoration-none">Forgot Password?</a>
+                                <label class="form-label text-secondary small">Password</label>
+                                <div class="input-group">
+                                    <input type="password" id="login-pass" class="form-control border-end-0" required>
+                                    <span class="input-group-text bg-transparent border-start-0" id="toggle-password" style="cursor: pointer; color: var(--text-secondary);">
+                                        <i class="bi bi-eye" id="toggle-password-icon"></i>
+                                    </span>
                                 </div>
-                                <input type="password" id="login-pass" class="form-control" required>
                             </div>
 
-                            <div class="form-check mb-4 text-start">
-                                <input class="form-check-input" type="checkbox" id="login-remember">
-                                <label class="form-check-label text-secondary small" for="login-remember">
-                                    Remember me
-                                </label>
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check mb-0 text-start">
+                                    <input class="form-check-input" type="checkbox" id="login-remember">
+                                    <label class="form-check-label text-secondary small" for="login-remember">
+                                        Remember me
+                                    </label>
+                                </div>
+                                <a href="#" onclick="showForgotPassword()" class="text-accent small text-decoration-none">Forgot Password?</a>
                             </div>
 
                             <button type="submit" class="btn btn-premium w-100 py-3">Sign In to Profile</button>
+
+                            <!-- Social Login Integration with Branded Social Icons -->
+                            <div class="text-center my-4 position-relative">
+                                <hr class="my-3">
+                                <span class="bg-white px-2 position-absolute top-50 start-50 translate-middle small text-secondary">Or Sign In With</span>
+                            </div>
+
+                            <div class="d-flex justify-content-center gap-2 mb-2">
+                                <a href="#" class="btn btn-outline-light border text-secondary w-50 py-2 d-flex align-items-center justify-content-center gap-2 social-login-btn">
+                                    <i class="bi bi-google" style="color: #DB4437;"></i> <span class="small fw-semibold">Google</span>
+                                </a>
+                                <a href="#" class="btn btn-outline-light border text-secondary w-50 py-2 d-flex align-items-center justify-content-center gap-2 social-login-btn">
+                                    <i class="bi bi-facebook" style="color: #1877F2;"></i> <span class="small fw-semibold">Facebook</span>
+                                </a>
+                            </div>
                         </form>
 
                         <div class="text-center mt-4 text-secondary small">
@@ -86,6 +105,20 @@
     <script src="assets/js/animations.js"></script>
 
     <script>
+        // Password Visibility Toggle
+        const togglePassword = document.getElementById("toggle-password");
+        const passwordInput = document.getElementById("login-pass");
+        const passwordIcon = document.getElementById("toggle-password-icon");
+
+        if (togglePassword && passwordInput && passwordIcon) {
+            togglePassword.addEventListener("click", () => {
+                const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+                passwordInput.setAttribute("type", type);
+                passwordIcon.classList.toggle("bi-eye");
+                passwordIcon.classList.toggle("bi-eye-slash");
+            });
+        }
+
         function handleLoginSubmit(e) {
             e.preventDefault();
             const email = document.getElementById("login-email").value;
