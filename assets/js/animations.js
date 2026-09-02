@@ -7,32 +7,25 @@ document.addEventListener("DOMContentLoaded", () => {
 function initScrollAnimations() {
     // 1. GSAP-based entry animations (if GSAP is loaded)
     if (typeof gsap !== "undefined") {
-        // Hero Content Reveal
-        if (document.querySelector(".hero-content")) {
+        // Hero Content Reveal: animate title and subtitle on desktop without hiding action buttons
+        if (window.innerWidth > 768 && document.querySelector(".hero-content")) {
             gsap.from(".hero-content h1", {
                 opacity: 0,
-                y: 50,
-                duration: 1.2,
-                ease: "power3.out"
+                y: 25,
+                duration: 0.8,
+                ease: "power2.out",
+                clearProps: "all"
             });
             gsap.from(".hero-content p", {
                 opacity: 0,
-                y: 30,
-                duration: 1,
-                delay: 0.4,
-                ease: "power3.out"
+                y: 15,
+                duration: 0.8,
+                delay: 0.15,
+                ease: "power2.out",
+                clearProps: "all"
             });
-            if (document.querySelector(".hero-content .btn")) {
-                gsap.from(".hero-content .btn", {
-                    opacity: 0,
-                    y: 20,
-                    duration: 0.8,
-                    delay: 0.7,
-                    stagger: 0.1,
-                    ease: "power3.out"
-                });
-            }
         }
+        // Hero buttons are kept immediately visible, fully styled, and interactive at all times
     }
 }
 

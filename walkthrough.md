@@ -67,3 +67,44 @@ All required assets, scripts, and HTML pages have been created successfully:
    - Completed all details and selected "Cash on Delivery" on Step 5.
    - Clicked "Place Order". Screen transitioned to the Confirmation view showing Order Reference (`FLW-XXXXXX`).
    - Clicked "Track Order". Screen switched to the **Shipment Tracker**. Clicked the demo status buttons ("Out for Delivery", "Delivered"): the timeline nodes illuminated in green/pink matching the active courier stages.
+
+### 6. Mobile View Header & Hero Section Overlap Fixes
+
+#### Problem Solved:
+1. **Header & Hamburger Menu Alignment on Mobile**:
+   - On smaller mobile viewports (e.g. 320px–375px), `.navbar > .container` inherited Bootstrap's `flex-wrap: wrap`, causing the hamburger button to wrap onto a second line below the brand name or misalign.
+   - **Fix Applied**: Set `flex-wrap: nowrap !important` and `display: flex !important` on `.navbar > .container`, responsive font size (`clamp`/media queries) and zero-margin on `.navbar-brand`, removed the extraneous `margin-right: 16px` on `#mobile-hamburger-toggle`, ensuring the brand name and hamburger menu icon stay locked on the **exact same line** at all screen widths.
+
+2. **Hero Section Heading Hidden Below Header on All Pages**:
+   - The fixed navbar (`position: fixed`) has an active height of ~65px–75px.
+   - On `index.html`, the `.hero-slider` had `display: flex; align-items: center` with no top padding, causing the badge and `<h1>Flowers That Make Every Moment Bloom.</h1>` to be partially/completely obscured under the header on mobile screens.
+   - Across all inner pages (`about.html`, `shop.html`, `contact.html`, `blog.html`, `cart.html`, `checkout.html`, `wishlist.html`), the banners used `class="... mt-5"` which set `margin-top: 48px` (less than the 75px navbar), causing the breadcrumb and `<h1>` heading to start behind the fixed navbar.
+   - **Fix Applied**: Added top padding clearance (`padding-top: 100px-105px !important; margin-top: 0 !important;`) for `.hero-slider`, `.page-header-banner`, `section.py-5.bg-light.mt-5`, and `main.page-main-content` across all 11 navbar-enabled pages.
+
+#### Visual Verification Screenshots (Mobile Viewport: 340px):
+
+````carousel
+![Index Mobile View Verified](C:/Users/sriva/.gemini/antigravity-ide/brain/45225458-9473-46c4-9e0f-07460357cc80/index_mobile_verified_1788349976577.png)
+<!-- slide -->
+![About Mobile View Verified](C:/Users/sriva/.gemini/antigravity-ide/brain/45225458-9473-46c4-9e0f-07460357cc80/about_mobile_verified_1788350000744.png)
+<!-- slide -->
+![Shop Mobile View Verified](C:/Users/sriva/.gemini/antigravity-ide/brain/45225458-9473-46c4-9e0f-07460357cc80/shop_mobile_verified_1788350011179.png)
+````
+
+### 7. Resolution for Hamburger Menu Cropping in 360px & Hero Buttons Stability
+
+#### Issues Resolved:
+1. **Hamburger Menu Symbol Cropped / Out of Screen at 360px**:
+   - **Root Cause**: On narrow mobile viewports (≤ 360px), excessive horizontal padding across both `.navbar` and `.container` (totaling over 52px), coupled with `min-width: auto` on `.navbar-brand` and large brand typography, constrained the right-aligned hamburger button, pushing it past the right viewport boundary. Additionally, `html` lacking `overflow-x: hidden` permitted horizontal viewport shifts on mobile devices.
+   - **Solution Implemented**:
+     - Added `overflow-x: hidden !important; max-width: 100vw; width: 100%;` to both `html` and `body` in [style.css](file:///c:/Users/sriva/OneDrive/Desktop/own%20websites/flower-shop/assets/css/style.css).
+     - Adjusted `.navbar` padding to zero side padding (`padding: 8px 0` on mobile) and dedicated exact padding (`10px` at ≤575px, `8px` at ≤360px) to `.navbar > .container`.
+     - Added `min-width: 0 !important; max-width: 70% !important; overflow: hidden !important; text-overflow: ellipsis !important;` to `.navbar-brand` with responsive font sizing (`clamp(1.15rem, 4.8vw, 1.3rem)` down to `1.15rem` at ≤360px).
+     - Sized `#mobile-hamburger-toggle` explicitly (`32px x 32px` at ≤360px) with `margin: 0 !important; padding: 2px !important; flex-shrink: 0 !important;`, locking it securely inside the viewport with generous breathing room.
+
+2. **Hero Buttons Delayed / Disappearing ("Coming and Going")**:
+   - **Root Cause**: In [animations.js](file:///c:/Users/sriva/OneDrive/Desktop/own%20websites/flower-shop/assets/js/animations.js), GSAP was animating `.hero-content .btn` with `opacity: 0`, a `0.7s` delay, and lingering inline `transform` styles without `clearProps: "all"`. This caused the primary call-to-action buttons to be invisible on initial load and appear late, jittering or disappearing when scrolled. Additionally, `.delivery-quick-selector` had `margin-top: -60px;` pulling the delivery card up over the hero buttons on mobile.
+   - **Solution Implemented**:
+     - Removed delayed opacity tweens on `.hero-content .btn` in [animations.js](file:///c:/Users/sriva/OneDrive/Desktop/own%20websites/flower-shop/assets/js/animations.js); buttons are now rendered statically, styled immediately on page load, and fully interactive with zero flickering or delay.
+     - Enforced `margin-top: 25px !important;` (and `20px` at ≤575px) on `.delivery-quick-selector` for mobile/tablet breakpoints, and set `height: auto !important; min-height: auto !important; padding-bottom: 35px !important;` on `.hero-slider`, guaranteeing clean vertical separation with both buttons completely visible.
+
